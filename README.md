@@ -7,10 +7,23 @@ The operator allow to install formance components on a k8s cluster.
 ## Getting Started
 
 ### Prerequisites
+
 - go version v1.20.0+
 - docker version 17.03+.
 - kubectl version v1.11.3+.
 - k3d
+
+#### Refresh the bundled `kustomize` binary
+
+The Makefile expects `bin/kustomize` to be the official release binary. If you notice `make install` emitting `error: no objects passed to apply`, replace the tool with the tarball shipped alongside the repository:
+
+```sh
+tar -xzf tmp/kustomize.tar.gz -C tmp
+install -m 0755 tmp/kustomize bin/kustomize
+bin/kustomize version
+```
+
+If you are on a different platform, download the matching archive from the [kustomize releases](https://github.com/kubernetes-sigs/kustomize/releases) and update `bin/kustomize` the same way.
 
 ### To Deploy on the cluster
 
@@ -104,8 +117,8 @@ EOF
 make docker-build docker-push IMG=<some-registry>/operator:tag
 ```
 
-**NOTE:** This image ought to be published in the personal registry you specified. 
-And it is required to have access to pull the image from the working environment. 
+**NOTE:** This image ought to be published in the personal registry you specified.
+And it is required to have access to pull the image from the working environment.
 Make sure you have the proper permission to the registry if the above commands don’t work.
 
 **Enable audit for a stack**
@@ -164,14 +177,18 @@ make install
 make deploy IMG=<some-registry>/operator:tag
 ```
 
+### Automating deployments on AWS
+
+A complete Terraform + scripting blueprint for provisioning EKS, publishing the operator image to ECR, and rolling out a stack is available under [`deploy/aws/`](deploy/aws/README.md).
+
 **Run locally without building/pushing image**
 
 ```sh
 make run
 ```
 
-> **NOTE**: If you encounter RBAC errors, you may need to grant yourself cluster-admin 
-privileges or be logged in as admin.
+> **NOTE**: If you encounter RBAC errors, you may need to grant yourself cluster-admin
+> privileges or be logged in as admin.
 
 **Create instances of your solution**
 You can apply the samples (examples) from the config/sample:
@@ -180,9 +197,10 @@ You can apply the samples (examples) from the config/sample:
 kubectl apply -k config/samples/
 ```
 
->**NOTE**: Ensure that the samples has default values to test it out.
+> **NOTE**: Ensure that the samples has default values to test it out.
 
 ### To Uninstall
+
 **Delete the instances (CRs) from the cluster:**
 
 ```sh
@@ -226,4 +244,3 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-
