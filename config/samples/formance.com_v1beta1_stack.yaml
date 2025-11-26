@@ -8,4 +8,5 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/created-by: operatorv2
   name: stack0
-spec: {}
+spec:
+  version: v2.3.0

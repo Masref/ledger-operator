@@ -5,7 +5,7 @@ metadata:
   name: resource-requirements
 spec:
   stacks:
-  - "*"
+    - "*"
   key: deployments.*.containers.*.resource-requirements.limits
   value: memory=1024Mi
 ---
@@ -18,3 +18,26 @@ spec:
     - "*"
   key: search.batching
   value: count=10,period=10s
+---
+# Replace ${RDS_ENDPOINT} and ${DB_PASSWORD} with the values printed by
+# `terraform output rds_endpoint` and the Secrets Manager lookup described in deploy/aws/README.md.
+apiVersion: formance.com/v1beta1
+kind: Settings
+metadata:
+  name: databaseconfiguration0
+spec:
+  stacks:
+    - "*"
+  key: postgres.*.uri
+  value: postgresql://formance:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_DB}?sslmode=require
+---
+# Replace the hosts/user/pass with your MSK bootstrap servers and credentials.
+apiVersion: formance.com/v1beta1
+kind: Settings
+metadata:
+  name: stack0-msk
+spec:
+  stacks:
+    - stack0
+  key: broker.dsn
+  value: kafka://${BROKER_1},${BROKER_2},${BROKER_3}

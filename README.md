@@ -70,6 +70,24 @@ spec:
 EOF
 ```
 
+**Create a Settings object for Kafka/MSK broker (optional)**
+
+```sh
+cat <<EOF | kubectl create -f -
+apiVersion: formance.com/v1beta1
+kind: Settings
+metadata:
+  name: stack0-msk
+spec:
+  stacks:
+    - stack0
+  key: broker.dsn
+  value: kafka://b-1.your-msk.cluster.amazonaws.com:9098,b-2.your-msk.cluster.amazonaws.com:9098?tls=true&saslEnabled=true&saslMechanism=SCRAM-SHA-512&saslSCRAMSHASize=512&saslUsername=ledger-publisher&saslPassword=$(python - <<'P' ;import urllib.parse as u;print(u.quote("replace-me"));P)
+EOF
+```
+
+> `broker.dsn` is required if you want ledger events streamed to Kafka/MSK. Stick to the TLS listener (`9098`) and supply URL-encoded SASL credentials (SCRAM or IAM). Without this setting, the operator defaults to NATS.
+
 **Create a stack**
 
 ```sh
@@ -78,9 +96,12 @@ apiVersion: formance.com/v1beta1
 kind: Stack
 metadata:
   name: stack0
-spec: {}
+spec:
+  version: v2.3.0
 EOF
 ```
+
+> **Why set `spec.version`?** Modules inherit their container tag from the stack (or their own `spec.version`). If you omit it, everything defaults to `latest`, which breaks the ledger worker because `ghcr.io/formancehq/ledger:latest` lacks the `worker` subcommand. Pin a released version on the Stack (or on each module) before applying dependent CRs.
 
 **Create a ledger**
 

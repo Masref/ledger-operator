@@ -6,7 +6,7 @@ IMG="${IMG:?Set IMG to the pushed operator image}"
 KUBECONFIG_PATH="${KUBECONFIG:-}"
 
 if [[ -n "$KUBECONFIG_PATH" ]]; then
-  export KUBECONFIG="$KUBECONFIG_PATH"
+export KUBECONFIG="$KUBECONFIG_PATH"
 fi
 
 if ! command -v kubectl >/dev/null 2>&1; then

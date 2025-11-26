@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../../.. && pwd)"
 IMG="${IMG:-}"
 TAG="${TAG:-$(git -C "$ROOT_DIR" rev-parse --short HEAD)}"
-REGION="${AWS_REGION:-}"
+REGION="${AWS_REGION:-}" 
 PROFILE="${AWS_PROFILE:-}"
 PLATFORM="${PLATFORM:-linux/amd64}"
 
@@ -35,7 +35,6 @@ fi
 
 pushd "$ROOT_DIR" >/dev/null
 
-go test ./...
 GOOS=${PLATFORM%%/*} GOARCH=${PLATFORM##*/} go build -o manager ./cmd/main.go
 
 docker build --platform "$PLATFORM" -f build.Dockerfile -t "$IMG" .

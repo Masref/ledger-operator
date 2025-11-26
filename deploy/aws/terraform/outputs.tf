@@ -32,3 +32,13 @@ output "kubeconfig_command" {
   value       = local.kubeconfig_command
   description = "Convenience command to update kubeconfig"
 }
+
+output "rds_endpoint" {
+  value       = module.rds.db_instance_endpoint
+  description = "RDS connection endpoint"
+}
+
+output "rds_master_password_secret_arn" {
+  value       = module.rds.db_instance_master_user_secret_arn
+  description = "ARN of the Secrets Manager secret containing the master password"
+}

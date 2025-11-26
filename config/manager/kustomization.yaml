@@ -5,5 +5,5 @@ resources:
 
 images:
 - name: controller
-  newName: 144392380677.dkr.ecr.eu-west-2.amazonaws.com/formance-operator-test
-  newTag: test-6
+  newName: 144392380677.dkr.ecr.eu-west-2.amazonaws.com/formance-operator
+  newTag: 1ee106a7

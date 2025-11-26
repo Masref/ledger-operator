@@ -1,3 +1,6 @@
+# Terraform local state
+deploy/aws/terraform/.terraform/
+deploy/aws/terraform/tf.plan
 
 # Binaries for programs and plugins
 *.exe
